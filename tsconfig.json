@@ -9,6 +9,7 @@
     "experimentalDecorators": true,
     "sourceMap": true,
     "strict": true,
+    "esModuleInterop": true,
     "declaration": true,
     "outDir": "./lib"
   },
