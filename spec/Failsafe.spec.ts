@@ -123,15 +123,15 @@ describe(`Failsafe`, function() {
             expect(exitCode).to.equal(Other_Failure, `Expected exit code of ${Other_Failure}${ format(logger) }`);
 
             expect(logger.combined()).to.match(toRegex([
-                /.+/,
+                anyLines,
                 `[general-failure] A test has failed`,
                 `[general-failure] Another line describing the problem`,
                 `[failsafe] Script 'general-failure' exited with code 1`,
-                /.+/,
+                anyLines,
                 `[success] Tests executed correctly`,
                 `[success] Another line`,
                 `[failsafe] Script 'success' exited with code 0`,
-                /.+/,
+                anyLines,
                 `[other-failure] A script has failed`,
                 `[failsafe] Script 'other-failure' exited with code 7`,
                 `[failsafe] Failed with exit code 7 due to failing scripts: 'general-failure', 'other-failure'`,
@@ -536,15 +536,21 @@ function escapeRegExp(string_: string): string {
     return string_.replaceAll(/[$()*+.?[\\\]^{|}]/g, '\\$&');
 }
 
+/**
+ * Matches any number of lines, including none.
+ * Used to skip output that differs between npm versions, such as the "> package@version script" banner,
+ * which npm 12 no longer prints.
+ */
+const anyLines = /(?:.*\n)*?/;
+
 function toRegex(lines: (string|RegExp)[]): RegExp {
     const lastIndex = lines.length - 1;
     return new RegExp(
         lines.map(
-            (line, i) => (line instanceof RegExp
-                ? line.source
-                : escapeRegExp(line))
-                + (i === lastIndex ? '\n?' : '\n') // optional newline at the end
+            (line, i) => line instanceof RegExp
+                ? line.source                                               // a RegExp matches whole lines, including their newlines
+                : escapeRegExp(line) + (i === lastIndex ? '\n?' : '\n')   // optional newline at the end
         ).join(''),
-        'sm' // s: dot matches newline, m: multiline, ^ and $ match start/end of line
+        'm' // m: multiline, ^ and $ match start/end of line
     );
 }
