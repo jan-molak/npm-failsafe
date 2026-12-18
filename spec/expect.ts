@@ -2,6 +2,5 @@ import * as chai from 'chai';
 import chaiAsPromised from 'chai-as-promised';
 
 chai.use(chaiAsPromised);
-chai.config.truncateThreshold = 0;
 
 export const expect = chai.expect;
