@@ -55,7 +55,7 @@
     "eslint-plugin-simple-import-sort": "14.0.0",
     "eslint-plugin-unicorn": "81.0.2",
     "eslint-plugin-unused-imports": "4.4.1",
-    "globals": "17.15.0",
+    "globals": "17.15.1",
     "mocha": "12.0.3",
     "mocha-testdata": "1.2.0",
     "rimraf": "6.1.6",
